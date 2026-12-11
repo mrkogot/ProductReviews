@@ -1,0 +1,45 @@
+### OS ###
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.cab
+*.msi
+*.msm
+*.msp
+*.lnk
+.DS_Store
+*~
+
+### Logs ###
+TestResults/
+*.log
+logs/
+
+### VS Code ###
+.vs/
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+### C# ###
+*.user
+*.userosscache
+*.sln.docstates
+*.userprefs
+*.suo
+*.cache
+*.dll
+*.exe
+*.pdb
+obj/
+bin/
+
+### Secrets ###
+appsettings.Development.json
+secrets.json
+.env
+*.pfx
