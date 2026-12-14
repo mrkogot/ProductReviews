@@ -117,5 +117,13 @@
 | :------- | :---- | :-------------------------- |
 | `id`     | `int` | **Обязательный**. ID отзыва |
 
+### Category
+
+#### Получить все категории
+
+```http
+  GET /api/categories
+```
+
 ## License
 [MIT](https://choosealicense.com/licenses/mit/)
