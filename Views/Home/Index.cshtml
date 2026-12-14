@@ -1,8 +1,42 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+ViewData["Title"] = "Система оценки отзывов";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<div class="container">
+    <h1>Создание системы оценки и анализа отзывов о продуктах</h1>
+
+    <div class="row mt-4">
+        <label class="p-3">
+            Категория:
+            <select id="categoryFilter">
+                <option value="">Все</option>
+            </select>
+        </label>
+        <label class="p-3">
+            Сортировка:
+            <select id="sortSelect">
+                <option value="">По умолчанию</option>
+                <option value="rating">По рейтингу</option>
+                <option value="price">По цене</option>
+            </select>
+        </label>
+    </div>
+
+    <table class="table" id="data-table">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Категория</th>
+                <th>Цена</th>
+                <th>Средний рейтинг</th>
+                <th>Кол-во отзывов</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody id="productsBody"></tbody>
+    </table>
+    <hr>
+    <div id="reviewPanel"></div>
 </div>
+
+<script src="~/js/products.js"></script>
