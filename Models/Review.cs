@@ -10,7 +10,6 @@ public class Review
     [Column("review_id")]
     public int ReviewId { get; set; }
 
-    // nullable: при удалении пользователя здесь будет NULL (ON DELETE SET NULL)
     [Column("customer_id")]
     public int? CustomerId { get; set; }
 
@@ -23,6 +22,8 @@ public class Review
     [Column("review_date")]
     public DateOnly ReviewDate { get; set; }
 
+    [Required]
+    [Range(1, 5)]
     [Column("rating")]
     public int Rating { get; set; }
 
