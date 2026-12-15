@@ -12,7 +12,7 @@ function clearCurrentUser() {
     localStorage.removeItem(STORAGE_KEY);
 }
 async function login() {
-    const password = prompt("Введите пароль администратора (или оставьте пустым для входа как пользователь):");
+    const password = prompt("Введите пароль администратора(admin123) (или оставьте пустым для входа как пользователь):");
     if (password === null) return;
 
     const customers = await (await fetch("/api/customers")).json();
@@ -104,11 +104,16 @@ async function openReviews(productId) {
         <ul class="reviews-list">`;
 
     p.reviews.forEach(r => {
+        const deleteBtn = user?.role === "admin"
+            ? `<button class="btn btn-danger btn-sm ms-2"
+                onclick="deleteReview(${r.reviewId}, ${p.productId})">Удалить</button>`
+            : "";
+
         html += `<li>
-            <b>${r.author}</b> — ${r.rating}/5
-            <br>${r.reviewText ?? "<i>(без текста)</i>"}
-            <br><small>${r.reviewDate}</small>
-        </li>`;
+        <b>${r.author}</b> — ${r.rating}/5 ${deleteBtn}
+        <br>${r.reviewText ?? "<i>(без текста)</i>"}
+        <br><small>${r.reviewDate}</small>
+    </li>`;
     });
 
     if (user) {
@@ -162,6 +167,20 @@ async function submitReview(e) {
     } else {
         const err = await res.json();
         alert("Ошибка: " + (err.message ?? "неизвестная"));
+    }
+}
+
+async function deleteReview(reviewId, productId) {
+    if (!confirm("Удалить отзыв?")) return;
+
+    const res = await fetch(`/api/reviews/${reviewId}`, {
+        method: "DELETE"
+    });
+
+    if (res.ok) {
+        openReviews(productId);   // перерисовать карточку
+    } else {
+        alert("Не удалось удалить отзыв");
     }
 }
 
