@@ -27,6 +27,6 @@ public class Review
     [Column("rating")]
     public int Rating { get; set; }
 
-    public Product Product { get; set; } = null!;
+    public Product? Product { get; set; } = null!;
     public Customer? Customer { get; set; }
 }

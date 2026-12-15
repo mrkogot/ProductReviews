@@ -3,18 +3,24 @@ ViewData["Title"] = "Система оценки отзывов";
 }
 
 <div class="container">
+    <div class="d-flex justify-content-end mb-3">
+        <div id="authPanel">
+            <button id="loginBtn" class="btn btn-outline-primary">Войти</button>
+        </div>
+    </div>
+
     <h1>Создание системы оценки и анализа отзывов о продуктах</h1>
 
     <div class="row mt-4">
         <label class="p-3">
             Категория:
-            <select id="categoryFilter">
+            <select id="categoryFilter" class="form-select">
                 <option value="">Все</option>
             </select>
         </label>
         <label class="p-3">
             Сортировка:
-            <select id="sortSelect">
+            <select id="sortSelect" class="form-select">
                 <option value="">По умолчанию</option>
                 <option value="rating">По рейтингу</option>
                 <option value="price">По цене</option>
@@ -29,13 +35,11 @@ ViewData["Title"] = "Система оценки отзывов";
                 <th>Категория</th>
                 <th>Цена</th>
                 <th>Средний рейтинг</th>
-                <th>Кол-во отзывов</th>
                 <th></th>
             </tr>
         </thead>
         <tbody id="productsBody"></tbody>
     </table>
-    <hr>
     <div id="reviewPanel"></div>
 </div>
 
